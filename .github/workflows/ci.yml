@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: Compile check
+        run: python -m compileall -q __main__.py app tests
+
+      - name: Ruff
+        run: ruff check app tests
+
+      - name: Black
+        run: black --check app tests
+
+      - name: Mypy
+        run: mypy
+
+      - name: Unit tests + coverage
+        run: |
+          coverage run --rcfile=.coveragerc -m unittest discover -s tests -p "test_*.py" -v
+          coverage report --rcfile=.coveragerc
+
+      - name: Integrity manifest + signature
+        run: |
+          openssl genrsa -out keys/integrity_private.pem 2048
+          openssl rsa -in keys/integrity_private.pem -pubout -out keys/integrity_public.pem
+          python tools/make_manifest.py app
+          python tools/sign_manifest.py --manifest integrity_manifest.json --private-key keys/integrity_private.pem --signature integrity_manifest.json.sig
+          python tools/verify_manifest_signature.py --manifest integrity_manifest.json --signature integrity_manifest.json.sig --public-key keys/integrity_public.pem

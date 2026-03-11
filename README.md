@@ -7,6 +7,12 @@ Desktop automation tool for dossier intake/return workflows (Tkinter + Playwrigh
 - Public-safe architecture and stubs: `PUBLIC_STUBS.md`
 - Run sanitized demo UI: `python -m app.ui.main_window_public`
 
+## Deployment Context
+
+This project is actively used in a real public-service workflow for a ward office in Go Vap
+(Ho Chi Minh City) via freelance collaboration. This repository is a sanitized public version
+and excludes sensitive operational data, private selectors, and government-specific credentials.
+
 ## Core Features
 
 - Login automation + browser reconnect fallback.

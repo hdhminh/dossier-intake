@@ -1,0 +1,76 @@
+# Local virtual environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Coverage and test artifacts
+.coverage
+htmlcov/
+
+# Local IDE/editor metadata
+.vscode/
+.idea/
+
+# Build outputs
+build/
+dist/
+*.exe
+*.zip
+
+# Local runtime files
+logs/
+*.log
+
+# Secrets and machine-local config
+config.json
+config.local.json
+config.*.local.json
+runtime_profile.json
+runtime_profile.local.json
+runtime_profile.*.local.json
+sites.json
+*.secrets.json
+*.secret.json
+.env
+.env.*
+!.env.example
+!.env.sample
+*.token
+*.creds
+*.credentials
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.tmp
+keys/integrity_private.pem
+keys/*.pfx
+keys/*.p12
+keys/*.jks
+keys/*.keystore
+keys/*.kdbx
+keys/*.cer
+keys/*.crt
+keys/*.key
+*.pfx
+*.p12
+*.jks
+*.keystore
+*.kdbx
+*.cer
+*.crt
+*.pem
+!keys/integrity_public.pem
+*.key
+
+# Sensitive workflow implementation (UI selectors / button flow)
+app/ui/main_window.py
+app/automation/flows.py
+app/automation/selectors.py
+app/automation/intake_flow.py
+app/automation/online_flow.py
+app/automation/return_flow.py
+app/automation/shared_steps.py

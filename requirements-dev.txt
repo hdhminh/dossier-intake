@@ -1,0 +1,4 @@
+black==25.1.0
+coverage[toml]==7.6.10
+mypy==1.15.0
+ruff==0.8.6

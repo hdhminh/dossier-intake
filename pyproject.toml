@@ -1,0 +1,45 @@
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+extend-exclude = '''
+(
+  /(\.venv|build|dist|__pycache__)/
+  |app/ui/main_window.py
+  |app/automation/flows.py
+  |__main__.py
+  |test.py
+)
+'''
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+exclude = [".venv", "build", "dist", "__pycache__", "app/ui/main_window.py", "app/automation/flows.py", "__main__.py", "test.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_configs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+show_error_codes = true
+pretty = true
+check_untyped_defs = true
+files = [
+  "app/core",
+  "app/domain",
+  "app/automation/state_machine.py",
+  "app/automation/retry_policy.py",
+  "app/automation/timeouts.py",
+]
+exclude = "(^\\.venv/|^build/|^dist/)"
+
+[[tool.mypy.overrides]]
+module = ["cryptography.*"]
+ignore_missing_imports = true

@@ -1,0 +1,16 @@
+[run]
+branch = True
+source =
+    app.core.checkpoints
+    app.core.idempotency
+    app.domain.parsers
+    app.automation.state_machine
+    app.automation.retry_policy
+    app.automation.timeouts
+omit =
+    */__pycache__/*
+
+[report]
+show_missing = True
+skip_covered = True
+fail_under = 75

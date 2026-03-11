@@ -1,0 +1,11 @@
+{
+  "daily_date": "YYYY-MM-DD",
+  "daily_total": 0,
+  "uploaded_file_path": "",
+  "remember": false,
+  "last_user": "",
+  "last_pass": "",
+  "last_pass_enc": "",
+  "repeat_times": "1",
+  "skip_check": false
+}
